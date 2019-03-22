@@ -1,3 +1,5 @@
+[Главная](Home) - [веб сайт](web-site) - графики
+
 # Графики
 
 ![Графики](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-graph.jpg)
