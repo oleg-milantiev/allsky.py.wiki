@@ -1,3 +1,5 @@
+[Главная](Home) - [веб сайт](web-site) - сейчас
+
 # Показывает текущее состояние камеры и основные показатели
 
 ![Главная страница](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-homepage.jpg)
