@@ -23,11 +23,11 @@
 
 Использую INDI, хоть не все его любят. Потому как это правильно - использовать абстракцию для общения с любой камерой
 
-1. armbian на Tinkerboard / S
+1. armbian на Tinkerboard / S и Orange Pi
 - Первый вход root / 1234
 - Предлагает создать пользователя. Лучше создать. Просто так не отстанет :)
 
-2. Обновить и установить нужные пакеты из армианной кучи
+2. Обновить и установить нужные пакеты из армбианной кучи
 - apt update
 - apt upgrade
 
@@ -35,7 +35,7 @@
 
 3. Скачать и установить INDI сервер и драйвер камеры
 - cd /root
-- mkdrir install
+- mkdir install
 - cd install
 - wget https://indilib.org/download/raspberry-pi/send/6-raspberry-pi/9-indi-library-for-raspberry-pi.html
 - tar xzf 9-indi-library-for-raspberry-pi.html
