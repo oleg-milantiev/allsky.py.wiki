@@ -19,8 +19,6 @@
 
 ## Софт
 
-### INDI
-
 Использую INDI, хоть не все его любят. Потому как это правильно - использовать абстракцию для общения с любой камерой
 
 1. armbian на Tinkerboard / S и Orange Pi
@@ -31,7 +29,7 @@
 - apt update
 - apt upgrade
 
-- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libcfitsio5 libfontconfig1 libfreetype6 libgsl2 libjpeg62-turbo libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-mysql.connector python3-pil apache2 ntpdate
+- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libcfitsio5 libfontconfig1 libfreetype6 libgsl2 libjpeg62-turbo libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-mysql.connector python3-pil apache2 ntpdate python3-numpy
 
 3. Скачать и установить INDI сервер и драйвер камеры
 - cd /root
@@ -52,6 +50,12 @@
 - cd /root
 - git clone https://github.com/oleg-milantiev/allsky.py.git
 - cd allsky.py
+
+6. Запустить INDI сервер с нужной камерой
+- cp /root/allsky.py/etc/init.d/indi /etc/init.d
+- ln -s /etc/init.d/indi /etc/rc3.d/S90indi
+- редактировать /etc/init.d/indi, строка 11 - вписать свою камеру (indi_asi_ccd - любая ZWO ASI, indi_qhy_ccd - любая QHY, ...)
+- /etc/init.d/indi start
 
 6. Запустить allsky.py демона под управлением супердемона! :)
 - cp /root/allsky.py/supervisor.conf/* /etc/supervisor/conf.d/
