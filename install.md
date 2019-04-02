@@ -77,7 +77,7 @@
 - mysql -pmaster < /root/allsky.py/db.sql
 
 7. Запустить allsky.py демона под управлением супердемона! :)
-- cp /root/allsky.py/supervisor.conf/* /etc/supervisor/conf.d/
+- cp /root/allsky.py/etc/supervisor/conf.d/* /etc/supervisor/conf.d/
 - systemctl enable supervisor
 - systemctl start supervisor
 
