@@ -29,7 +29,7 @@
 - apt update
 - apt upgrade
 
-- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libcfitsio5 libfontconfig1 libfreetype6 libgsl2 libjpeg62-turbo libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-mysql.connector python3-pil apache2 ntpdate python3-numpy python3-astropy
+- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libcfitsio5 libfontconfig1 libfreetype6 libgsl2 libjpeg62-turbo libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-mysql.connector python3-pil apache2 ntpdate python3-numpy python3-astropy php
 
 3. Скачать и установить INDI сервер и драйвер камеры
 - cd /root
@@ -57,27 +57,29 @@
 - редактировать /etc/init.d/indi, строка 11 - вписать свою камеру (indi_asi_ccd - любая ZWO ASI, indi_qhy_ccd - любая QHY, ...)
 - /etc/init.d/indi start
 
-6. Запустить allsky.py демона под управлением супердемона! :)
-- cp /root/allsky.py/supervisor.conf/* /etc/supervisor/conf.d/
-- systemctl enable supervisor
-- systemctl start supervisor
-
-7. Запустить Apache, MySQL и создать структуру базы
+6. Запустить Apache, MySQL и создать структуру базы
 - systemctl enable apache2
 - systemctl start apache2
-- cp -r /root/allsky/var-www-html/* /var/www/html
+- cp -r /root/allsky.py/var-www-html/* /var/www/html
 - rm -f /var/www/html/index.html
 
 - корректная timezone (armbian)
   - apt install git dialog
+  - cd /root/install
   - git clone https://github.com/armbian/config.git
-  - debian-config <--- timezone на МСК
+  - cd config
+  - ./debian-config -> personal -> timezone -> Europe -> Moscow
   - systemctl restart apache2
 
 - systemctl enable mariadb
 - systemctl start mariadb
 - mysqladmin password master
 - mysql -pmaster < /root/allsky.py/db.sql
+
+7. Запустить allsky.py демона под управлением супердемона! :)
+- cp /root/allsky.py/supervisor.conf/* /etc/supervisor/conf.d/
+- systemctl enable supervisor
+- systemctl start supervisor
 
 8. Запустить INDI-сервер камеры.
 - cp /root/allsky.py/etc/init.d/indi /etc/init.d/
