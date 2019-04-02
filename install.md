@@ -91,3 +91,9 @@
 - raspi-config , Interfacing Options, I2C, Enable
 - перезагрузка (reboot)
 - проверка i2cdetect -y 1 - должна показывать 76 или 77 в числе остальных прочерков
+
+10. Синхронизация времени
+- systemctl stop ntp
+- systemctl disable ntp
+- ntpdate pool.ntp.org
+- ещё в кроне ntpdate уже (скопировано в п.9.)
