@@ -103,3 +103,9 @@
 - systemctl disable ntp
 - ntpdate pool.ntp.org
 - ещё в кроне ntpdate уже (скопировано в п.9.)
+
+11. Настройка реле (в т.ч. обогрева)
+- cat /etc/rc.local | grep -v "exit 0" > /etc/rc.local.new
+- cat /root/allsky.py/etc/rc.local >> /etc/rc.local.new
+- cat /etc/rc.local.new > /etc/rc.local
+- rm -f /etc/rc.local.new
