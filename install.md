@@ -42,6 +42,7 @@
 - dpkg -i indi-bin_1.7.4_armhf.deb libindi-data_1.7.4_all.deb libindi-dev_1.7.4_armhf.deb libindi1_1.7.4_armhf.deb 
   - (плюс ещё *deb для своей камеры)
   - QHY: dpkg -i indi-qhy_1.8_armhf.deb libqhy_2.0.10_armhf.deb fxload_1.0_armhf.deb
+  - Starlight: dpkg -i indi-sx_1.13_armhf.deb
 
 4. Установить нужные для python модули (библиотеки)
 - python3 -m pip install pyindi-client opencv-python
@@ -88,6 +89,7 @@
 - отредактировать /etc/init.d/indi - вписать название драйвера своей камеры в 11 строку. Пример строки:
   - для ZWO: SCRIPT="indiserver -v indi_asi_ccd"
   - для QHY: SCRIPT="indiserver -v indi_qhy_ccd"
+  - для Starlight: SCRIPT="indiserver -v indi_sx_ccd"
 
 - /etc/init.d/indi start
 
