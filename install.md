@@ -32,7 +32,7 @@
 - apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libcfitsio5 libfontconfig1 libfreetype6 libgsl2 libjpeg62-turbo libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-mysql.connector python3-pil apache2 ntpdate python3-numpy python3-astropy php
 
 3. Скачать и установить INDI сервер и драйвер камеры
-- cd /root
+- cd /opt
 - mkdir install
 - cd install
 - wget https://indilib.org/download/raspberry-pi/send/6-raspberry-pi/9-indi-library-for-raspberry-pi.html
@@ -48,12 +48,12 @@
 - python3 -m pip install pyindi-client opencv-python
 
 5. Скачать код проекта
-- cd /root
+- cd /opt
 - git clone https://github.com/oleg-milantiev/allsky.py.git
 - cd allsky.py
 
 6. Запустить INDI сервер с нужной камерой
-- cp /root/allsky.py/etc/init.d/indi /etc/init.d
+- cp /opt/allsky.py/etc/init.d/indi /etc/init.d
 - ln -s /etc/init.d/indi /etc/rc3.d/S90indi
 - редактировать /etc/init.d/indi, строка 11 - вписать свою камеру (indi_asi_ccd - любая ZWO ASI, indi_qhy_ccd - любая QHY, ...)
 - /etc/init.d/indi start
@@ -61,11 +61,12 @@
 6. Запустить Apache, MySQL и создать структуру базы
 - systemctl enable apache2
 - systemctl start apache2
-- cp -r /root/allsky.py/var-www-html/* /var/www/html
+- cp -r /opt/allsky.py/var-www-html/* /var/www/html
 - rm -f /var/www/html/index.html
 
 - корректная timezone (armbian)
   - apt install git dialog
+  - mkdir /root/install
   - cd /root/install
   - git clone https://github.com/armbian/config.git
   - cd config
@@ -75,15 +76,15 @@
 - systemctl enable mariadb
 - systemctl start mariadb
 - mysqladmin password master
-- mysql -pmaster < /root/allsky.py/db.sql
+- mysql -pmaster < /opt/allsky.py/db.sql
 
 7. Запустить allsky.py демона под управлением супердемона! :)
-- cp /root/allsky.py/etc/supervisor/conf.d/* /etc/supervisor/conf.d/
+- cp /opt/allsky.py/etc/supervisor/conf.d/* /etc/supervisor/conf.d/
 - systemctl enable supervisor
 - systemctl start supervisor
 
 8. Запустить INDI-сервер камеры.
-- cp /root/allsky.py/etc/init.d/indi /etc/init.d/
+- cp /opt/allsky.py/etc/init.d/indi /etc/init.d/
 - ln -s /etc/init.d/indi /etc/rc3.d/S90indi
 
 - отредактировать /etc/init.d/indi - вписать название драйвера своей камеры в 11 строку. Пример строки:
@@ -94,8 +95,8 @@
 - /etc/init.d/indi start
 
 9. Настройка BME280
-- cat /root/allsky.py/etc/modules >> /etc/modules
-- cat /root/allsky.py/etc/crontab >> /etc/crontab
+- cat /opt/allsky.py/etc/modules >> /etc/modules
+- cat /opt/allsky.py/etc/crontab >> /etc/crontab
 - raspi-config , Interfacing Options, I2C, Enable
 - перезагрузка (reboot)
 - проверка i2cdetect -y 1 - должна показывать 76 или 77 в числе остальных прочерков
@@ -108,6 +109,6 @@
 
 11. Настройка реле (в т.ч. обогрева)
 - cat /etc/rc.local | grep -v "exit 0" > /etc/rc.local.new
-- cat /root/allsky.py/etc/rc.local >> /etc/rc.local.new
+- cat /opt/allsky.py/etc/rc.local >> /etc/rc.local.new
 - cat /etc/rc.local.new > /etc/rc.local
 - rm -f /etc/rc.local.new
