@@ -112,3 +112,4 @@
 - cat /opt/allsky.py/etc/rc.local >> /etc/rc.local.new
 - cat /etc/rc.local.new > /etc/rc.local
 - rm -f /etc/rc.local.new
+- usermod -a -G gpio www-data
