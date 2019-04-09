@@ -113,3 +113,13 @@
 - cat /etc/rc.local.new > /etc/rc.local
 - rm -f /etc/rc.local.new
 - usermod -a -G gpio www-data
+
+12. OpenCV-python3
+Большая заморчока, но к питону 3 не во всех дистрибутивах есть готовый пакет opencv-python. Поэтому:
+- качаем сырцы релиза: https://github.com/opencv/opencv/releases
+- собираем и ставим по похожему описанию: https://www.pyimagesearch.com/2015/07/20/install-opencv-3-0-and-python-3-4-on-ubuntu/
+  - cd opencv-xxxxx
+  - mkdir build; cd build
+  - cmake ..
+  - make -j4
+  - make install
