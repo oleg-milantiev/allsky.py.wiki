@@ -2,7 +2,7 @@
 
 # Показывает текущее состояние камеры и основные показатели
 
-![Главная страница](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-homepage.jpg)
+![Главная страница](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-homepage.jpg?v2)
 
 Сверху-вниз, слева-направо:
 * последнее видео (если было) и ссылка на него. На ссылку можно кликнуть - проиграется видео. Можно правой кнопкой и сохранить;
