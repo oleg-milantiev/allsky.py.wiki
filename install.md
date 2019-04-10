@@ -113,6 +113,7 @@
 - cat /etc/rc.local.new > /etc/rc.local
 - rm -f /etc/rc.local.new
 - usermod -a -G gpio www-data
+- ls -n /etc/rc.local /etc/rc3.d/S99local
 
 12. OpenCV-python3
 Большая заморчока, но к питону 3 не во всех дистрибутивах есть готовый пакет opencv-python. Поэтому:
