@@ -124,3 +124,9 @@
   - cmake ..
   - make -j4
   - make install
+
+13. Генерация видео по запросу
+- запускаем германа и в автозапуск его:
+  - systemctl enable gearman-job-server
+  - systemctl start gearman-job-server
+- запуск воркера из-под супервизора. Уже, копированием etc/supervisor/conf.d/video.conf в /etc...
