@@ -119,6 +119,11 @@
 Большая заморчока, но к питону 3 не во всех дистрибутивах есть готовый пакет opencv-python. Поэтому:
 - качаем сырцы релиза: https://github.com/opencv/opencv/releases
 - собираем и ставим по похожему описанию: https://www.pyimagesearch.com/2015/07/20/install-opencv-3-0-and-python-3-4-on-ubuntu/
+  - apt install build-essential cmake git pkg-config libjpeg-dev libtiff5-dev libpng-dev
+  - cd /root/install
+  - wget https://github.com/opencv/opencv/archive/4.1.0.tar.gz
+  - tar xzf 4.1.0.tar.gz
+  - rm -f 4.1.0.tar.gz
   - cd opencv-xxxxx
   - mkdir build; cd build
   - cmake ..
