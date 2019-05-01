@@ -54,7 +54,7 @@
 
 6. Запустить INDI сервер с нужной камерой
 - cp /opt/allsky.py/etc/init.d/indi /etc/init.d
-- ln -s /etc/init.d/indi /etc/rc3.d/S90indi
+- ln -s /etc/init.d/indi /etc/rc2.d/S90indi
 - редактировать /etc/init.d/indi, строка 11 - вписать свою камеру (indi_asi_ccd - любая ZWO ASI, indi_qhy_ccd - любая QHY, ...)
 - /etc/init.d/indi start
 
@@ -85,7 +85,7 @@
 
 8. Запустить INDI-сервер камеры.
 - cp /opt/allsky.py/etc/init.d/indi /etc/init.d/
-- ln -s /etc/init.d/indi /etc/rc3.d/S90indi
+- ln -s /etc/init.d/indi /etc/rc2.d/S90indi
 
 - отредактировать /etc/init.d/indi - вписать название драйвера своей камеры в 11 строку. Пример строки:
   - для ZWO: SCRIPT="indiserver -v indi_asi_ccd"
@@ -113,7 +113,7 @@
 - cat /etc/rc.local.new > /etc/rc.local
 - rm -f /etc/rc.local.new
 - usermod -a -G gpio www-data
-- ls -n /etc/rc.local /etc/rc3.d/S99local
+- ls -n /etc/rc.local /etc/rc2.d/S99local
 
 12. OpenCV-python3
 Большая заморчока, но к питону 3 не во всех дистрибутивах есть готовый пакет opencv-python. Поэтому:
