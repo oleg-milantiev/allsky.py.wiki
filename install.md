@@ -31,6 +31,8 @@
 
 - apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libcfitsio5 libfontconfig1 libfreetype6 libgsl2 libjpeg62-turbo libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-mysql.connector python3-pil apache2 ntpdate python3-numpy python3-astropy php gearman ffmpeg
 
+Armbian 19.11.3 поругался, что у него в apt нет python3-mysql.connector. Так что установил его через pip3 install mysql-connector-python
+
 3. Скачать и установить INDI сервер и драйвер камеры
 - cd /opt
 - mkdir install
@@ -101,13 +103,19 @@
 - перезагрузка (reboot)
 - проверка i2cdetect -y 1 - должна показывать 76 или 77 в числе остальных прочерков
 
-10. Синхронизация времени
+10. Настройка АЦП ADS1115
+- cd /opt/allsky.py
+- pip3 install Adafruit_ADS1x15 Adafruit_Python_PureIO.git Adafruit_Python_GPIO.git. Но иногда может не прокатить. Поэтому я добавил эти три библиотеки в /opt/allsky.py/ads1115
+
+11. Синхронизация времени
 - systemctl stop ntp
 - systemctl disable ntp
 - ntpdate pool.ntp.org
 - ещё в кроне ntpdate уже (скопировано в п.9.)
 
-11. Настройка реле (в т.ч. обогрева)
+Возможно, не понадобится, если используется chrony
+
+12. Настройка реле (в т.ч. обогрева)
 - cat /etc/rc.local | grep -v "exit 0" > /etc/rc.local.new
 - cat /opt/allsky.py/etc/rc.local >> /etc/rc.local.new
 - cat /etc/rc.local.new > /etc/rc.local
@@ -115,7 +123,7 @@
 - usermod -a -G gpio www-data
 - ls -n /etc/rc.local /etc/rc2.d/S99local
 
-12. OpenCV-python3
+13. OpenCV-python3
 Большая заморчока, но к питону 3 не во всех дистрибутивах есть готовый пакет opencv-python. Поэтому:
 - качаем сырцы релиза: https://github.com/opencv/opencv/releases
 - собираем и ставим по похожему описанию: https://www.pyimagesearch.com/2015/07/20/install-opencv-3-0-and-python-3-4-on-ubuntu/
@@ -130,7 +138,7 @@
   - make -j4
   - make install
 
-13. Генерация видео по запросу
+14. Генерация видео по запросу
 - запускаем германа и в автозапуск его:
   - systemctl enable gearman-job-server
   - systemctl start gearman-job-server
