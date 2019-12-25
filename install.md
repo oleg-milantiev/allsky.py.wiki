@@ -53,6 +53,7 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
 - cd /opt
 - git clone https://github.com/oleg-milantiev/allsky.py.git
 - cd allsky.py
+- chown www-data config.py.json
 
 6. Запустить INDI сервер с нужной камерой
 - cp /opt/allsky.py/etc/init.d/indi /etc/init.d
