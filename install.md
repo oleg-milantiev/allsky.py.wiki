@@ -34,17 +34,18 @@
 Armbian 19.11.3 поругался, что у него в apt нет python3-mysql.connector. Так что установил его через pip3 install mysql-connector-python
 
 3. Скачать и установить INDI сервер и драйвер камеры
-- cd /opt
-- mkdir install
-- cd install
-- wget https://indilib.org/download/raspberry-pi/send/6-raspberry-pi/9-indi-library-for-raspberry-pi.html
-- tar xzf 9-indi-library-for-raspberry-pi.html
-- rm -f 9-indi-library-for-raspberry-pi.html
-- cd libindi_1.7.4_rpi
-- dpkg -i indi-bin_1.7.4_armhf.deb libindi-data_1.7.4_all.deb libindi-dev_1.7.4_armhf.deb libindi1_1.7.4_armhf.deb 
-  - (плюс ещё *deb для своей камеры)
-  - QHY: dpkg -i indi-qhy_1.8_armhf.deb libqhy_2.0.10_armhf.deb fxload_1.0_armhf.deb
-  - Starlight: dpkg -i indi-sx_1.13_armhf.deb
+02.02.2020: ручная установка INDI потеряла актуальность. Просто ставим через apt install indi-bin
+> - cd /opt
+> - mkdir install
+> - cd install
+> - wget https://indilib.org/download/raspberry-pi/send/6-raspberry-pi/9-indi-library-for-raspberry-pi.html
+> - tar xzf 9-indi-library-for-raspberry-pi.html
+> - rm -f 9-indi-library-for-raspberry-pi.html
+> - cd libindi_1.7.4_rpi
+> - dpkg -i indi-bin_1.7.4_armhf.deb libindi-data_1.7.4_all.deb libindi-dev_1.7.4_armhf.deb libindi1_1.7.4_armhf.deb 
+>   - (плюс ещё *deb для своей камеры)
+>   - QHY: dpkg -i indi-qhy_1.8_armhf.deb libqhy_2.0.10_armhf.deb fxload_1.0_armhf.deb
+>   - Starlight: dpkg -i indi-sx_1.13_armhf.deb
 
 4. Установить нужные для python модули (библиотеки)
 - python3 -m pip install pyindi-client opencv-python
