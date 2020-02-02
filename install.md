@@ -35,11 +35,13 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
 
 3. Скачать и установить INDI сервер и драйвер камеры
 
-В п.2. уже поставили indi-bin через apt install. Однако, если нужного драйвера (например, starlight = sx) не оказалось, то придётся ставить его из Raspberry INDI репо: https://indilib.org/download/raspberry-pi/category/6-raspberry-pi.html
+В п.2. уже поставили indi-bin через apt install. Однако, если нужного драйвера (например, starlight = sx) не оказалось, то (для raspberry) придётся ставить его из Raspberry INDI репо: https://indilib.org/download/raspberry-pi/category/6-raspberry-pi.html
 - wget -O - https://www.astroberry.io/repo/key | apt add -
 - echo 'deb https://www.astroberry.io/repo/ buster main' > /etc/apt/sources.list.d/astroberry.list
 - apt update
 - apt install indi-sx
+
+Для Orange только из исходников: https://indilib.org/forum/general/210-howto-building-latest-libindi-ekos.html
 
 4. Установить нужные для python модули (библиотеки)
 - python3 -m pip install pyindi-client opencv-python
