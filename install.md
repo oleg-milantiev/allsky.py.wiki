@@ -34,7 +34,9 @@
 Armbian 19.11.3 поругался, что у него в apt нет python3-mysql.connector. Так что установил его через pip3 install mysql-connector-python
 
 3. Скачать и установить INDI сервер и драйвер камеры
+
 02.02.2020: ручная установка INDI потеряла актуальность. Просто ставим через apt install indi-bin
+
 > - cd /opt
 > - mkdir install
 > - cd install
