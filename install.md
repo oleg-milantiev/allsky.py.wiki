@@ -52,26 +52,13 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
 - cd allsky.py
 - chown www-data config.py.json
 
-6. Запустить INDI сервер с нужной камерой
-- cp /opt/allsky.py/etc/init.d/indi /etc/init.d
-- ln -s /etc/init.d/indi /etc/rc2.d/S90indi
-- редактировать /etc/init.d/indi, строка 11 - вписать свою камеру (indi_asi_ccd - любая ZWO ASI, indi_qhy_ccd - любая QHY, ...)
-- /etc/init.d/indi start
-
 6. Запустить Apache, MySQL и создать структуру базы
 - systemctl enable apache2
 - systemctl start apache2
 - cp -r /opt/allsky.py/var-www-html/* /var/www/html
 - rm -f /var/www/html/index.html
-
-- корректная timezone (armbian)
-  - apt install git dialog
-  - mkdir /root/install
-  - cd /root/install
-  - git clone https://github.com/armbian/config.git
-  - cd config
-  - ./debian-config -> personal -> timezone -> Europe -> Moscow
-  - systemctl restart apache2
+- корректная timezone (armbian) - запуск armbian-config, там Personal -> Timezone -> Europe -> Moscow
+- systemctl restart apache2
 
 - systemctl enable mariadb
 - systemctl start mariadb
@@ -94,14 +81,14 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
 
 - /etc/init.d/indi start
 
-9. Настройка BME280
+9. Настройка BME280 (если установлен)
 - cat /opt/allsky.py/etc/modules >> /etc/modules
 - cat /opt/allsky.py/etc/crontab >> /etc/crontab
 - raspi-config , Interfacing Options, I2C, Enable
 - перезагрузка (reboot)
 - проверка i2cdetect -y 1 - должна показывать 76 или 77 в числе остальных прочерков
 
-10. Настройка АЦП ADS1115
+10. Настройка АЦП ADS1115 (если установлен)
 - cd /opt/allsky.py
 - pip3 install Adafruit_ADS1x15 Adafruit_Python_PureIO.git Adafruit_Python_GPIO.git. Но иногда может не прокатить. Поэтому я добавил эти три библиотеки в /opt/allsky.py/ads1115
 
@@ -109,7 +96,7 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
 - systemctl stop ntp
 - systemctl disable ntp
 - ntpdate pool.ntp.org
-- ещё в кроне ntpdate уже (скопировано в п.9.)
+- ещё в кроне ntpdate уже (скопировано в п.9. если настроили BME280. Или выполнить cat /opt/allsky.py/etc/crontab >> /etc/crontab )
 
 Возможно, не понадобится, если используется chrony
 
@@ -127,9 +114,9 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
 - собираем и ставим по похожему описанию: https://www.pyimagesearch.com/2015/07/20/install-opencv-3-0-and-python-3-4-on-ubuntu/
   - apt install build-essential cmake git pkg-config libjpeg-dev libtiff5-dev libpng-dev
   - cd /root/install
-  - wget https://github.com/opencv/opencv/archive/4.1.0.tar.gz
-  - tar xzf 4.1.0.tar.gz
-  - rm -f 4.1.0.tar.gz
+  - wget https://github.com/opencv/opencv/archive/4.2.0.tar.gz
+  - tar xzf 4.2.0.tar.gz
+  - rm -f 4.2.0.tar.gz
   - cd opencv-xxxxx
   - mkdir build; cd build
   - cmake ..
