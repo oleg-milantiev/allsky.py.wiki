@@ -78,6 +78,7 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
   - для ZWO: SCRIPT="indiserver -v indi_asi_ccd"
   - для QHY: SCRIPT="indiserver -v indi_qhy_ccd"
   - для Starlight: SCRIPT="indiserver -v indi_sx_ccd"
+  - для UVC (вебки на USB): SCRIPT="indiserver -v indi_v4l2_ccd"
 
 - /etc/init.d/indi start
 
