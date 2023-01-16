@@ -44,7 +44,7 @@ Armbian 19.11.3 поругался, что у него в apt нет python3-mys
 Для Orange только из исходников: https://indilib.org/forum/general/210-howto-building-latest-libindi-ekos.html
 
 4. Установить нужные для python модули (библиотеки)
-- python3 -m pip install pyindi-client opencv-python
+- python3 -m pip install pyindi-client opencv-python requests
 
 5. Скачать код проекта
 - cd /opt
