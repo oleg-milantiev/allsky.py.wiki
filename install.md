@@ -19,7 +19,7 @@
 
 ## Софт
 
-Использую INDI, хоть не все его любят. Потому как это правильно - использовать абстракцию для общения с любой камерой
+Использую INDI, хоть не все его любят. Использую, потому как это правильно - общаться с любой камерой через абстракцию
 
 1. armbian на Tinkerboard / S и Orange Pi
 - Первый вход root / 1234
@@ -29,12 +29,11 @@
 - apt update
 - apt upgrade
 
-- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libfontconfig1 libfreetype6 libgsl2 libjpeg62-turbo libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-pil apache2 chrony python3-numpy python3-astropy php gearman ffmpeg indi-bin git libindi-dev
+- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libfontconfig1 libfreetype6 libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-pil apache2 chrony python3-numpy python3-astropy php gearman ffmpeg indi-bin git libindi-dev
 
-? python3-mysql.connector libcfitsio5 
-? Armbian 19.11.3 поругался, что у него в apt нет python3-mysql.connector. Так что установил его через pip3 install mysql-connector-python
+? python3-mysql.connector libcfitsio5 libgsl2 libjpeg62-turbo 
 
-3. Скачать и установить INDI сервер и драйвер камеры
+3. Скачать и установить INDI сервер и драйвер камеры (если необходимо)
 
 В п.2. уже поставили indi-bin через apt install. Однако, если нужного драйвера (например, starlight = sx) не оказалось, то (для raspberry) придётся ставить его из Raspberry INDI репо: https://indilib.org/download/raspberry-pi/category/6-raspberry-pi.html
 - wget -O - https://www.astroberry.io/repo/key | apt add -
@@ -45,8 +44,9 @@
 Для Orange только из исходников: https://indilib.org/forum/general/210-howto-building-latest-libindi-ekos.html
 
 4. Установить нужные для python модули (библиотеки)
-- python3 -m pip install pyindi-client opencv-python requests
-Примечание: В свежем armbian последний pyindi-client==1.9.1 не собрался с libindi-dev==1.8.8. Не хватило **.h. Пришлось indi собирать из исходников
+- pip3 install pyindi-client requests mysql-connector-python
+
+? opencv-python не собирается на armbian - места в /tmp не хватает
 
 
 5. Скачать код проекта
