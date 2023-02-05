@@ -31,8 +31,6 @@
 
 - apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libfontconfig1 libfreetype6 libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-pil apache2 chrony python3-numpy python3-astropy php gearman ffmpeg indi-bin git libindi-dev
 
-? python3-mysql.connector libcfitsio5 libgsl2 libjpeg62-turbo 
-
 3. Скачать и установить INDI сервер и драйвер камеры (если необходимо)
 
 В п.2. уже поставили indi-bin через apt install. Однако, если нужного драйвера (например, starlight = sx) не оказалось, то (для raspberry) придётся ставить его из Raspberry INDI репо: https://indilib.org/download/raspberry-pi/category/6-raspberry-pi.html
@@ -43,11 +41,14 @@
 
 Для Orange только из исходников: https://indilib.org/forum/general/210-howto-building-latest-libindi-ekos.html
 
+*update 05 jan 2023:* Есть готовый репо, работает под апельсином. Например, в последнем armbian repo не было QHY драйвера (блин!). Решил так:
+- удалил все ранее установленные indi-*
+- add-apt-repository ppa:mutlaqja/ppa
+- apt update
+- apt install indi-qhy
+
 4. Установить нужные для python модули (библиотеки)
 - pip3 install pyindi-client requests mysql-connector-python
-
-? opencv-python не собирается на armbian - места в /tmp не хватает
-
 
 5. Скачать код проекта
 - cd /opt
