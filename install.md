@@ -29,7 +29,7 @@
 - apt update
 - apt upgrade
 
-- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libfontconfig1 libfreetype6 libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-pil apache2 chrony python3-numpy python3-astropy php gearman ffmpeg indi-bin git libindi-dev
+- apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libfontconfig1 libfreetype6 libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-pil apache2 chrony python3-numpy python3-astropy php gearman ffmpeg indi-bin git libindi-dev python3-opencv
 
 3. Скачать и установить INDI сервер и драйвер камеры (если необходимо)
 
@@ -111,7 +111,7 @@
 - usermod -a -G gpio www-data
 - ls -n /etc/rc.local /etc/rc2.d/S99local
 
-13. OpenCV-python3
+13. OpenCV-python3 (дебаеризация)
 Большая заморчока, но к питону 3 не во всех дистрибутивах есть готовый пакет opencv-python. Поэтому:
 - качаем сырцы релиза: https://github.com/opencv/opencv/releases
 - собираем и ставим по похожему описанию: https://www.pyimagesearch.com/2015/07/20/install-opencv-3-0-and-python-3-4-on-ubuntu/
