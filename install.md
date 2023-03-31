@@ -131,3 +131,10 @@
   - systemctl enable gearman-job-server
   - systemctl start gearman-job-server
 - запуск воркера из-под супервизора. Уже, копированием etc/supervisor/conf.d/video.conf в /etc...
+
+### Docker
+
+apt -y update
+apt -y upgrade
+apt -y install docker.io docker-compose
+TBD
