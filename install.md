@@ -17,7 +17,23 @@
 ### Tinkerboard / S
 На этом мини-компе так же ставим Armbian отсюда: https://www.armbian.com/tinkerboard/
 
+## Docker
+
+Docker версия готовится, сейчас доступна в git ветке docker
+- apt -y update
+- apt -y upgrade
+- apt -y install docker.io docker-compose
+- cd /opt
+- git clone https://github.com/oleg-milantiev/allsky.py.git
+- cd allsky.py
+- git checkout docker
+- docker-compose up -d
+
+Ждём-с. Места надо... Гиг 5+ :)
+
 ## Софт
+
+Если не Docker, то можно поставить и настроить всё самому:
 
 Использую INDI, хоть не все его любят. Использую, потому как это правильно - общаться с любой камерой через абстракцию
 
@@ -134,7 +150,3 @@
 
 ### Docker
 
-apt -y update
-apt -y upgrade
-apt -y install docker.io docker-compose
-TBD
