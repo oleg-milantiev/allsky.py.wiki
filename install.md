@@ -21,7 +21,7 @@
 
 Docker версия готовится, сейчас доступна в git ветке docker
 - apt -y update
-- apt -y upgrade
+- apt -y dist-upgrade
 - apt -y install docker.io docker-compose
 - cd /opt
 - git clone https://github.com/oleg-milantiev/allsky.py.git
@@ -43,7 +43,7 @@ Docker версия готовится, сейчас доступна в git в�
 
 2. Обновить и установить нужные пакеты из армбианной кучи
 - apt update
-- apt upgrade
+- apt dist-upgrade
 
 - apt install mc supervisor fontconfig-config fonts-dejavu-core libcairo2 libfontconfig1 libfreetype6 libnova-0.16-0 libogg0 libpixman-1-0 libtheora0 libusb-1.0-0-dev libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxrender1 python3-pip python3-dev python3-setuptools libopencv-dev swig libnova-dev libcfitsio-dev mariadb-server php-mysql i2c-tools python3-pil apache2 chrony python3-numpy python3-astropy php gearman ffmpeg indi-bin git libindi-dev python3-opencv
 
