@@ -1,4 +1,4 @@
-# Пример битья
+# Пример кадра с горячими пикселями
 
 ![](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-hot-pixel-01.png)
 
