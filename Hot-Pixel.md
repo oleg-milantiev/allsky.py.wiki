@@ -7,7 +7,7 @@
 
 # Удаление горячих по маске
 
-Берём несколько кадров (в fit), как в примере выше, кидаем в camera/hot и (в контейнере process) запускаем /camera/hot.pixel.detector.py. Тот генерит картинку в виде файла в /opt/allsky.py/camera/common/hot-1.png (hot-2 для bin2). Например, такой:
+Берём несколько кадров (в fit), как в примере выше (лучше ночью накрыть камеру чёрным мусорным пакетом и отснять 10 дарков в бин1 и 10 дарков в бин2), кидаем в camera/hot и (в контейнере process) запускаем /camera/hot.pixel.detector.py. Тот генерит картинку в виде файла в /opt/allsky.py/camera/common/hot-1.png (hot-2 для bin2). Например, такой:
 
 ![](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-hot-pixel-02.jpg)
 
