@@ -13,4 +13,4 @@
   * [Генератор видео](daemon-video)
   * [Веб сайт](web-site)
   * [REST интерфейс](web-REST)
-  * Zabbix
+  * [Мониторинг - Zabbix](Zabbix)
