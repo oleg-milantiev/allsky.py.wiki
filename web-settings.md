@@ -2,6 +2,8 @@
 
 # Настройки
 
+TBD ОБНОВИТЬ. СИЛЬНО ИЗМЕНИЛСЯ РАЗДЕЛ
+
 Страница доступна после авторизации админом. Настройки сгруппированы по закладкам
 
 ![Настройки](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-web-settings.jpg)
