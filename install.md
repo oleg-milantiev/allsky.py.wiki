@@ -3,14 +3,13 @@
 # Установка
 
 Установка простая:
-- ставим операционку. Подойдёт любой linux, 64 бит. Но установщик заточен (tbd и протестирован!) под Debian, Raspbian, Armbian, Ubuntu;
+- ставим операционку. Подойдёт любой linux, 64 бит. Но установщик заточен (tbd и протестирован!) под Debian, Raspbian, Armbian, Ubuntu (можно поставить и на винду / макОсь, но пока нет готового инсталятора);
+-- на x64 ставим Debian отсюда: https://www.debian.org/download
+-- на Raspberry ставим Raspbian отсюда: https://www.raspberrypi.org/downloads/raspbian/
+-- на апельсина (orange pi) или другой микрокомп ставим Armbian отсюда: https://www.armbian.com/download/ (выбери свою плату)
 - качаем install.sh, например, командой
 wget https://github.com/oleg-milantiev/allsky.py/raw/master/install.sh
 - запускаем install.sh
-
-На Raspberry ставим Raspbian отсюда: https://www.raspberrypi.org/downloads/raspbian/
-
-На апельсина (orange pi) ставим Armbian отсюда: https://www.armbian.com/download/ (выбери свою плату)
 
 TBD кино про установку через install.sh
 
@@ -21,12 +20,11 @@ TBD кино про установку через install.sh
 - клонирует код из github в /opt/allsky.py;
 - TBD определяет или даёт выбрать камеру, нужна ли YOLO;
 - качает все нужные docker образы из hub.docker.com;
-- TBD прописывает стартовый скрипт (настройка реле, в основном);
 - запускает docker compose. В нём уже всё нужное.
 
 ## Обновление
 
-Пока что обновление не автоматическое и не через веб. Поэтому, чтобы обновить софт нужно:
+Пока что обновление не автоматическое и не через веб. Поэтому, чтобы обновить софт нужно (пример для linux):
 - зайти в консоль (или через SSH по сети, или подключив монитор и клавиатуру);
 - cd /opt/allsky.py
 - docker compose down
@@ -37,5 +35,5 @@ TBD кино про установку через install.sh
 ## I2C, SPI датчики
 Чтобы пользоваться I2C и / или SPI датчиками, необходимо включить эти шины в настройках операционки.
 
-Малина, Raspbian - raspi-config -> Interface Options -> i2c*, spi*
-Апельсин, Armbian - armbian-config -> System -> Hardware -> i2c*, spi*
+- малина, Raspbian - raspi-config -> Interface Options -> i2c*, spi*
+- апельсин или другой миникомп под armbian, Armbian - armbian-config -> System -> Hardware -> i2c*, spi*
