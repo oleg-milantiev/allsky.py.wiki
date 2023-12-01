@@ -2,6 +2,8 @@
 
 # Архив кеограмм
 
+TBD ОБНОВИТЬ. ПОЯВИЛИСЬ ПРЕВЬЮХИ
+
 Вторая закладка страницы архива - Кеограммы.
 
 ![Кеограмы](https://github.com/oleg-milantiev/allsky.py/blob/master/wiki/allsky-keogram.jpg)
